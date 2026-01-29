@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # Run all tests
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./test-results:/app/test-results
+      - ./playwright-report:/app/playwright-report
+    environment:
+      - CI=true
+    command: npm test
+
+  # Run smoke tests only
+  test-smoke:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./test-results:/app/test-results
+      - ./playwright-report:/app/playwright-report
+    environment:
+      - CI=true
+    command: npm run test:smoke
+
+  # Run tests with UI (requires X11 forwarding)
+  test-headed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./test-results:/app/test-results
+      - ./playwright-report:/app/playwright-report
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - CI=true
+      - DISPLAY=${DISPLAY}
+    command: npm run test:headed
+
+  # Run specific test file
+  test-file:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./test-results:/app/test-results
+      - ./playwright-report:/app/playwright-report
+    environment:
+      - CI=true
+    command: npx playwright test ${TEST_FILE:-tests/auth/login.spec.ts}
+
+  # Generate and serve HTML report
+  report:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./playwright-report:/app/playwright-report
+    ports:
+      - "9323:9323"
+    command: npx playwright show-report --host 0.0.0.0 --port 9323

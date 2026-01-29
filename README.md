@@ -45,12 +45,13 @@ e-commerce-test/
 
 ## Setup
 
-### Prerequisites
+### Option 1: Local Installation
 
+#### Prerequisites
 - Node.js 18+
 - npm
 
-### Installation
+#### Installation
 
 ```bash
 # Install dependencies
@@ -58,6 +59,47 @@ npm install
 
 # Install Playwright browsers
 npx playwright install
+```
+
+### Option 2: Docker (Recommended)
+
+#### Prerequisites
+- Docker
+- Docker Compose
+
+#### Running with Docker
+
+```bash
+# Run all tests
+docker-compose up test
+
+# Run smoke tests only
+docker-compose up test-smoke
+
+# Run specific test file
+TEST_FILE=tests/auth/login.spec.ts docker-compose up test-file
+
+# View HTML report (accessible at http://localhost:9323)
+docker-compose up report
+
+# Build image without running
+docker-compose build
+```
+
+#### Docker Commands (without Compose)
+
+```bash
+# Build image
+docker build -t ecommerce-test .
+
+# Run all tests
+docker run --rm -v $(pwd)/test-results:/app/test-results ecommerce-test
+
+# Run specific tests
+docker run --rm ecommerce-test npx playwright test tests/auth/
+
+# Run with custom command
+docker run --rm ecommerce-test npm run test:smoke
 ```
 
 ## Running Tests
