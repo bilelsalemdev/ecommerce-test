@@ -1,5 +1,5 @@
 # Use official Playwright image with all browsers pre-installed
-FROM mcr.microsoft.com/playwright:v1.40.0-jammy
+FROM mcr.microsoft.com/playwright:v1.52.0-noble
 
 # Set working directory
 WORKDIR /app
@@ -10,12 +10,14 @@ COPY package.json package-lock.json ./
 # Install dependencies
 RUN npm ci
 
+# Install Playwright browsers to match npm package version
+RUN npx playwright install --with-deps chromium firefox
+
 # Copy the rest of the project
 COPY . .
 
 # Set environment variables
 ENV CI=true
-ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
 # Default command runs all tests
 CMD ["npm", "test"]
