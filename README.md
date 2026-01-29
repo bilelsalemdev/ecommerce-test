@@ -71,19 +71,41 @@ npx playwright install
 
 ```bash
 # Run all tests
-docker-compose up test
+docker compose up test
 
 # Run smoke tests only
-docker-compose up test-smoke
+docker compose up test-smoke
 
 # Run specific test file
-TEST_FILE=tests/auth/login.spec.ts docker-compose up test-file
+TEST_FILE=tests/auth/login.spec.ts docker compose up test-file
 
 # View HTML report (accessible at http://localhost:9323)
-docker-compose up report
+docker compose up report
 
 # Build image without running
-docker-compose build
+docker compose build
+```
+
+#### Using Makefile
+
+```bash
+# Show all available commands
+make help
+
+# Run all tests (Docker)
+make test
+
+# Run smoke tests
+make test-smoke
+
+# Run specific test file
+make test-file FILE=tests/auth/login.spec.ts
+
+# View report
+make report
+
+# Clean up
+make clean
 ```
 
 #### Docker Commands (without Compose)
